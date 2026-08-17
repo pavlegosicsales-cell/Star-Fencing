@@ -102,27 +102,32 @@ const ENDPOINT = '';
   const mobilenav = document.getElementById('mobilenav');
 
   if (burger && mobilenav) {
+    function setMenu(open) {
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mobilenav.classList.toggle('is-open', open);
+      // The overlay is full screen, so stop the page scrolling behind it
+      document.body.classList.toggle('nav-open', open);
+    }
+
     burger.addEventListener('click', function () {
-      const open = burger.getAttribute('aria-expanded') === 'true';
-      burger.setAttribute('aria-expanded', String(!open));
-      burger.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-      mobilenav.classList.toggle('is-open', !open);
+      setMenu(burger.getAttribute('aria-expanded') !== 'true');
     });
 
     mobilenav.addEventListener('click', function (e) {
-      if (e.target.closest('a')) {
-        burger.setAttribute('aria-expanded', 'false');
-        burger.setAttribute('aria-label', 'Open menu');
-        mobilenav.classList.remove('is-open');
-      }
+      if (e.target.closest('a')) setMenu(false);
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && mobilenav.classList.contains('is-open')) {
-        burger.setAttribute('aria-expanded', 'false');
-        mobilenav.classList.remove('is-open');
+        setMenu(false);
         burger.focus();
       }
+    });
+
+    // Leaving the mobile breakpoint with the menu open would lock scrolling
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 999 && mobilenav.classList.contains('is-open')) setMenu(false);
     });
   }
 

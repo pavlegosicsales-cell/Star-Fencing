@@ -71,6 +71,10 @@ body {
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 
+/* <picture> is only a wrapper for art direction. Taking it out of the layout
+   means every existing `.parent img` rule keeps working unchanged. */
+picture { display: contents; }
+
 /* --------------------------------------------------------- Type scale
    Harmone: h1 279/130/62 at 90%, h2 72/60/42 at 110%, h4 44/36/28 at 120%,
    h5 32/28/24 at 125%, h6 24/22 at 130%. Letter-spacing 0 everywhere.
@@ -79,7 +83,8 @@ a { color: inherit; }
 h1, h2, h3, h4, h5, h6 { margin: 0; font-weight: 700; letter-spacing: 0; }
 
 .display {
-  font-size: clamp(3.2rem, 9vw, 130px);
+  /* 60px at 375, ~130px from tablet up, matching Harmone's 62 / 130 steps */
+  font-size: clamp(3.4rem, 16vw, 130px);
   line-height: .9;
   text-transform: uppercase;
   font-weight: 700;
@@ -799,6 +804,71 @@ a.rail__card:hover { transform: translateY(-3px); }
 }
 .iconwell svg { width: 26px; height: 26px; }
 .sec--dark .iconwell { background: rgba(124, 162, 72, .16); color: var(--accent-light); }
+
+/* --------------------------------------------------------- Mobile pass
+   Harmone's phone breakpoint is 809.98px: sections 80/20, hero 140/20/80 at
+   min-content height, h1 62px, cards 10px radius, full screen menu overlay.
+   One place we deliberately diverge: Harmone leaves 27 tap targets under
+   44px. Everything interactive here clears 44px instead.                   */
+
+@media (max-width: 999px) {
+  /* Every interactive thing gets a 44px touch area */
+  .footer__col a,
+  .footer__col li {
+    display: block;
+    min-height: 44px;
+    padding: 11px 0;
+    line-height: 1.4;
+  }
+  .footer__col ul { gap: 0; }
+  .footer__bar a { display: inline-block; min-height: 44px; padding: 12px 0; }
+
+  .burger { width: 44px; height: 44px; }
+
+  .nav a { min-height: 44px; display: flex; align-items: center; }
+
+  .areas li { padding: 12px 0; min-height: 44px; }
+
+  .rail__card { padding: 22px 24px; }
+
+  .header__inner { padding: 20px 0; }
+}
+
+@media (max-width: 809px) {
+  .hero { padding: 140px 0 80px; }
+
+  /* Full screen menu overlay, the way Harmone does it */
+  .mobilenav {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    padding: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobilenav ul {
+    padding: 110px 0 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-height: 100%;
+  }
+  .mobilenav a {
+    font-size: 28px;
+    padding: 18px 0;
+    min-height: 60px;
+  }
+  .mobilenav .btn { min-height: 56px; margin-top: 30px; }
+
+  /* The burger has to sit above the overlay so it can close it */
+  .header { z-index: 90; }
+
+  .about__card { gap: 30px; }
+  .slider__nav { margin-top: 30px; }
+}
+
+/* Stop the page scrolling behind an open menu */
+body.nav-open { overflow: hidden; }
 
 /* --------------------------------------------------------- Utility */
 

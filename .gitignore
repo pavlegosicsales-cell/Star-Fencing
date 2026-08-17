@@ -1,0 +1,16 @@
+# OS / editor
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Local tooling and scratch
+.claude/
+.firecrawl/
+
+# Third-party skills. These are Cameron's packaged skills, not ours to
+# redistribute publicly. They live locally and are installed into
+# ~/.claude/skills/ instead.
+01-client-info-gathering/
+02-website-build-rules/
+03-form-backend-setup/
+site-teardown-skill.md.md
